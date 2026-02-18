@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paribali &mdash; Strategic Architecture</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  :root {
+    --bg: #F4F2EE;
+    --text-primary: #1C1C1C;
+    --text-secondary: #6B6B6B;
+    --accent: #8C6A4A;
+    --btn-bg: #121212;
+    --btn-hover: #2A2A2A;
+    --white: #FFFFFF;
+    --border: rgba(28, 28, 28, 0.08);
+    --footer-bg: #121212;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background-color: var(--bg);
+    color: var(--text-primary);
+    line-height: 1.6;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3 {
+    font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+    font-weight: 500;
+    line-height: 1.15;
+    color: var(--text-primary);
+  }
+
+  .container {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 2.5rem;
+  }
+
+  /* ============================================
+     SECTION LABEL (reusable)
+     ============================================ */
+  .section-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    margin-bottom: 2rem;
+  }
+
+  /* ============================================
+     HEADER / NAV
+     ============================================ */
+  header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    background: rgba(244, 242, 238, 0.95);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+
+  .header-inner {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 1.4rem 2.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .logo-block {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+
+  .logo-name {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.6em;
+    text-transform: uppercase;
+    color: var(--text-primary);
+    text-decoration: none;
+  }
+
+  .logo-tagline {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.58rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    color: var(--text-secondary);
+  }
+
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 2.5rem;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 0.78rem;
+    font-weight: 400;
+    color: var(--text-secondary);
+    text-decoration: none;
+    letter-spacing: 0.02em;
+    transition: color 0.2s ease;
+  }
+
+  .nav-links a:hover {
+    color: var(--text-primary);
+  }
+
+  .btn-primary {
+    display: inline-block;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    color: var(--white);
+    background: var(--btn-bg);
+    padding: 0.85rem 1.8rem;
+    text-decoration: none;
+    transition: background 0.25s ease;
+    border: none;
+    cursor: pointer;
+  }
+
+  .btn-primary:hover {
+    background: var(--btn-hover);
+  }
+
+  /* Mobile nav toggle */
+  .nav-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 4px;
+    background: none;
+    border: none;
+  }
+
+  .nav-toggle span {
+    display: block;
+    width: 22px;
+    height: 1.5px;
+    background: var(--text-primary);
+    transition: all 0.3s ease;
+  }
+
+  /* ============================================
+     HERO
+     ============================================ */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 120px 0;
+  }
+
+  .hero-content {
+    max-width: 820px;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.6rem, 5vw, 4.2rem);
+    line-height: 1.1;
+    margin-bottom: 2.5rem;
+    letter-spacing: -0.015em;
+  }
+
+  .hero-sub {
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: var(--text-secondary);
+    max-width: 580px;
+    margin-bottom: 2rem;
+    font-weight: 300;
+  }
+
+  .hero-accent {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--text-primary);
+    max-width: 580px;
+    margin-bottom: 3.5rem;
+    font-weight: 400;
+  }
+
+  .hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 2.5rem;
+  }
+
+  .link-subtle {
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    text-decoration: none;
+    letter-spacing: 0.02em;
+    transition: color 0.2s ease;
+    font-weight: 400;
+  }
+
+  .link-subtle:hover {
+    color: var(--text-primary);
+  }
+
+  /* ============================================
+     CORE BELIEF
+     ============================================ */
+  .belief {
+    padding: 120px 0;
+  }
+
+  .belief h2 {
+    font-size: clamp(1.8rem, 3.2vw, 2.6rem);
+    line-height: 1.2;
+    max-width: 720px;
+    margin-bottom: 2.5rem;
+  }
+
+  .belief-body {
+    font-size: 1rem;
+    line-height: 1.75;
+    color: var(--text-secondary);
+    max-width: 620px;
+    font-weight: 300;
+  }
+
+  /* ============================================
+     THE PROBLEM
+     ============================================ */
+  .problem {
+    padding: 120px 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .problem h2 {
+    font-size: clamp(1.8rem, 3.2vw, 2.6rem);
+    line-height: 1.2;
+    max-width: 700px;
+    margin-bottom: 4rem;
+  }
+
+  .problem-list {
+    list-style: none;
+    max-width: 700px;
+  }
+
+  .problem-item {
+    display: grid;
+    grid-template-columns: 3rem 1fr;
+    gap: 0;
+    padding: 1.6rem 0;
+    border-bottom: 1px solid var(--border);
+    align-items: baseline;
+  }
+
+  .problem-item:first-child {
+    border-top: 1px solid var(--border);
+  }
+
+  .problem-num {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 0.95rem;
+    color: var(--accent);
+    font-weight: 400;
+  }
+
+  .problem-text {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    line-height: 1.65;
+    font-weight: 300;
+  }
+
+  /* ============================================
+     WHAT WE DO
+     ============================================ */
+  .services {
+    padding: 120px 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .services h2 {
+    font-size: clamp(1.8rem, 3.2vw, 2.6rem);
+    line-height: 1.2;
+    margin-bottom: 1rem;
+  }
+
+  .services-intro {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    max-width: 560px;
+    margin-bottom: 4.5rem;
+    font-weight: 300;
+    line-height: 1.7;
+  }
+
+  .services-list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .service-block {
+    display: grid;
+    grid-template-columns: 3.5rem 1fr;
+    gap: 2rem;
+    padding: 3rem 0;
+    border-top: 1px solid var(--border);
+    align-items: start;
+  }
+
+  .service-block:last-child {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .service-num {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 0.95rem;
+    color: var(--accent);
+    padding-top: 0.15rem;
+  }
+
+  .service-content h3 {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+    line-height: 1.2;
+  }
+
+  .service-subtitle {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.82rem;
+    color: var(--accent);
+    font-weight: 400;
+    font-style: italic;
+    margin-bottom: 1rem;
+    letter-spacing: 0.01em;
+  }
+
+  .service-desc {
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+    line-height: 1.75;
+    max-width: 520px;
+    font-weight: 300;
+  }
+
+  /* ============================================
+     OUR VIEW
+     ============================================ */
+  .view {
+    padding: 120px 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .view h2 {
+    font-size: clamp(1.8rem, 3.2vw, 2.6rem);
+    line-height: 1.2;
+    max-width: 600px;
+    margin-bottom: 2.5rem;
+  }
+
+  .view-body {
+    max-width: 600px;
+  }
+
+  .view-body p {
+    font-size: 1rem;
+    line-height: 1.75;
+    color: var(--text-secondary);
+    font-weight: 300;
+    margin-bottom: 1.2rem;
+  }
+
+  .view-body p:last-child {
+    margin-bottom: 0;
+    color: var(--text-primary);
+    font-weight: 400;
+    font-style: italic;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.1rem;
+  }
+
+  /* ============================================
+     EXPERIENCE
+     ============================================ */
+  .experience {
+    padding: 120px 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .experience-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+
+  .experience h2 {
+    font-size: clamp(1.8rem, 3.2vw, 2.6rem);
+    line-height: 1.2;
+    margin-bottom: 2rem;
+  }
+
+  .experience-body p {
+    font-size: 0.95rem;
+    line-height: 1.75;
+    color: var(--text-secondary);
+    font-weight: 300;
+    margin-bottom: 1.5rem;
+  }
+
+  .experience-list {
+    list-style: none;
+    margin-bottom: 2rem;
+  }
+
+  .experience-list li {
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+    padding: 0.55rem 0;
+    padding-left: 1rem;
+    position: relative;
+    font-weight: 300;
+    line-height: 1.6;
+  }
+
+  .experience-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .experience-closing {
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+    font-weight: 300;
+    line-height: 1.7;
+    font-style: italic;
+  }
+
+  /* ============================================
+     WHO WE WORK WITH
+     ============================================ */
+  .who {
+    padding: 120px 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .who h2 {
+    font-size: clamp(1.8rem, 3.2vw, 2.6rem);
+    line-height: 1.2;
+    margin-bottom: 2rem;
+  }
+
+  .who > .container > p {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    max-width: 560px;
+    font-weight: 300;
+    line-height: 1.75;
+    margin-bottom: 1.5rem;
+  }
+
+  .who-list {
+    list-style: none;
+    max-width: 560px;
+    margin-bottom: 2.5rem;
+  }
+
+  .who-list li {
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+    padding: 0.6rem 0;
+    padding-left: 1rem;
+    position: relative;
+    font-weight: 300;
+    line-height: 1.6;
+  }
+
+  .who-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .who-closing {
+    font-size: 1rem;
+    color: var(--text-primary);
+    font-weight: 400;
+    line-height: 1.7;
+    max-width: 560px;
+    font-style: italic;
+    font-family: 'Playfair Display', Georgia, serif;
+  }
+
+  /* ============================================
+     CTA
+     ============================================ */
+  .cta {
+    padding: 120px 0;
+    border-top: 1px solid var(--border);
+    text-align: center;
+  }
+
+  .cta-inner {
+    max-width: 560px;
+    margin: 0 auto;
+  }
+
+  .cta h2 {
+    font-size: clamp(1.8rem, 3.2vw, 2.6rem);
+    line-height: 1.2;
+    margin-bottom: 2rem;
+  }
+
+  .cta-body {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    line-height: 1.75;
+    margin-bottom: 3rem;
+    font-weight: 300;
+  }
+
+  .cta-note {
+    margin-top: 2rem;
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    letter-spacing: 0.04em;
+    font-weight: 300;
+  }
+
+  /* ============================================
+     FOOTER
+     ============================================ */
+  footer {
+    background: var(--footer-bg);
+    padding: 4rem 0;
+  }
+
+  .footer-inner {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 2.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+
+  .footer-left .footer-logo {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    color: var(--white);
+    margin-bottom: 0.75rem;
+  }
+
+  .footer-left .footer-desc {
+    font-size: 0.78rem;
+    color: rgba(255, 255, 255, 0.4);
+    font-weight: 300;
+    letter-spacing: 0.02em;
+    line-height: 1.5;
+  }
+
+  .footer-right {
+    text-align: right;
+  }
+
+  .footer-right p {
+    font-size: 0.72rem;
+    color: rgba(255, 255, 255, 0.3);
+    font-weight: 300;
+    letter-spacing: 0.02em;
+  }
+
+  .footer-right p + p {
+    margin-top: 0.25rem;
+  }
+
+  /* ============================================
+     RESPONSIVE: TABLET
+     ============================================ */
+  @media (max-width: 960px) {
+    .hero,
+    .belief,
+    .problem,
+    .services,
+    .view,
+    .experience,
+    .who,
+    .cta {
+      padding: 80px 0;
+    }
+
+    .experience-grid {
+      grid-template-columns: 1fr;
+      gap: 3rem;
+    }
+
+    .footer-inner {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2rem;
+    }
+
+    .footer-right {
+      text-align: left;
+    }
+  }
+
+  /* ============================================
+     RESPONSIVE: MOBILE
+     ============================================ */
+  @media (max-width: 640px) {
+    .container {
+      padding: 0 1.5rem;
+    }
+
+    .header-inner {
+      padding: 1.2rem 1.5rem;
+    }
+
+    .nav-links,
+    .nav-right .btn-primary {
+      display: none;
+    }
+
+    .nav-toggle {
+      display: flex;
+    }
+
+    .hero,
+    .belief,
+    .problem,
+    .services,
+    .view,
+    .experience,
+    .who,
+    .cta {
+      padding: 60px 0;
+    }
+
+    .hero {
+      min-height: auto;
+      padding-top: 120px;
+    }
+
+    .hero h1 {
+      font-size: 2.2rem;
+    }
+
+    .hero-actions {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1.5rem;
+    }
+
+    .service-block {
+      grid-template-columns: 1fr;
+      gap: 0.5rem;
+      padding: 2rem 0;
+    }
+
+    .service-num {
+      font-size: 0.85rem;
+    }
+
+    .problem-item {
+      grid-template-columns: 2.5rem 1fr;
+    }
+
+    .footer-inner {
+      padding: 0 1.5rem;
+    }
+  }
+
+  /* ============================================
+     MOBILE NAV OVERLAY
+     ============================================ */
+  .mobile-nav {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--bg);
+    z-index: 999;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 2.5rem;
+  }
+
+  .mobile-nav.active {
+    display: flex;
+  }
+
+  .mobile-nav a {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.6rem;
+    color: var(--text-primary);
+    text-decoration: none;
+    font-weight: 400;
+  }
+
+  .mobile-nav-close {
+    position: absolute;
+    top: 1.4rem;
+    right: 1.5rem;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    color: var(--text-primary);
+    cursor: pointer;
+    padding: 4px;
+    line-height: 1;
+  }
+</style>
+</head>
+<body>
+
+<!-- ====== HEADER ====== -->
+<header>
+  <div class="header-inner">
+    <a href="#" class="logo-block" style="text-decoration:none;">
+      <span class="logo-name">P A R I B A L I</span>
+      <span class="logo-tagline">Strategic Architecture</span>
+    </a>
+    <div class="nav-right">
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#approach">Approach</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <a href="#contact" class="btn-primary">Start a Strategic Diagnostic</a>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.querySelector('.mobile-nav').classList.add('active')">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile nav overlay -->
+<div class="mobile-nav">
+  <button class="mobile-nav-close" aria-label="Close menu" onclick="document.querySelector('.mobile-nav').classList.remove('active')">&times;</button>
+  <a href="#about" onclick="document.querySelector('.mobile-nav').classList.remove('active')">About</a>
+  <a href="#approach" onclick="document.querySelector('.mobile-nav').classList.remove('active')">Approach</a>
+  <a href="#experience" onclick="document.querySelector('.mobile-nav').classList.remove('active')">Experience</a>
+  <a href="#contact" onclick="document.querySelector('.mobile-nav').classList.remove('active')">Contact</a>
+</div>
+
+<!-- ====== HERO ====== -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-content">
+      <h1>Growth without structure destroys value.</h1>
+      <p class="hero-sub">
+        Paribali advises founders, executives, and capital owners navigating
+        structural complexity across digital platforms and financial systems.
+      </p>
+      <p class="hero-accent">
+        We don't sell slides.<br>
+        We rebuild architecture.
+      </p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-primary">Start a Strategic Diagnostic</a>
+        <a href="#about" class="link-subtle">Explore our approach &darr;</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== CORE BELIEF ====== -->
+<section class="belief" id="about">
+  <div class="container">
+    <p class="section-label">Core Belief</p>
+    <h2>Companies rarely collapse from lack of ambition.<br>They erode from structural misalignment.</h2>
+    <p class="belief-body">
+      Most leadership teams optimize product, revenue, and growth metrics.
+      Few redesign the architecture beneath them.
+      When operating models, financial systems, governance, and incentives
+      drift apart, scale stops compounding &mdash; and starts creating fragility.
+    </p>
+  </div>
+</section>
+
+<!-- ====== THE PROBLEM ====== -->
+<section class="problem">
+  <div class="container">
+    <p class="section-label">The Problem</p>
+    <h2>Fast growth creates complexity.<br>Complexity without architecture creates fragility.</h2>
+    <ul class="problem-list">
+      <li class="problem-item">
+        <span class="problem-num">01</span>
+        <span class="problem-text">The operating model did not scale with the company.</span>
+      </li>
+      <li class="problem-item">
+        <span class="problem-num">02</span>
+        <span class="problem-text">Product and financial infrastructure are misaligned.</span>
+      </li>
+      <li class="problem-item">
+        <span class="problem-num">03</span>
+        <span class="problem-text">Decision-making remains centralized while the organization grows.</span>
+      </li>
+      <li class="problem-item">
+        <span class="problem-num">04</span>
+        <span class="problem-text">Governance evolves slower than revenue.</span>
+      </li>
+      <li class="problem-item">
+        <span class="problem-num">05</span>
+        <span class="problem-text">Revenue grows &mdash; but the system feels structurally fragile.</span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ====== WHAT WE DO ====== -->
+<section class="services" id="approach">
+  <div class="container">
+    <p class="section-label">What We Do</p>
+    <h2>Strategic architecture, not slideware.</h2>
+    <p class="services-intro">
+      We design economic systems that allow companies to scale without breaking.
+    </p>
+    <div class="services-list">
+      <div class="service-block">
+        <span class="service-num">01</span>
+        <div class="service-content">
+          <h3>Structural Assessment</h3>
+          <p class="service-subtitle">Clarity before action.</p>
+          <p class="service-desc">
+            A direct evaluation of how your company actually operates &mdash;
+            structurally, financially, operationally, and strategically.
+          </p>
+        </div>
+      </div>
+      <div class="service-block">
+        <span class="service-num">02</span>
+        <div class="service-content">
+          <h3>Architecture Redesign</h3>
+          <p class="service-subtitle">Product. Infrastructure. Organization.</p>
+          <p class="service-desc">
+            We redesign the structural foundation so systems align
+            and scale coherently.
+          </p>
+        </div>
+      </div>
+      <div class="service-block">
+        <span class="service-num">03</span>
+        <div class="service-content">
+          <h3>Compounding Systems Design</h3>
+          <p class="service-subtitle">Systems that scale with you.</p>
+          <p class="service-desc">
+            We design internal mechanisms that reduce founder dependency
+            and allow value to compound.
+          </p>
+        </div>
+      </div>
+      <div class="service-block">
+        <span class="service-num">04</span>
+        <div class="service-content">
+          <h3>Capital &amp; Executive Advisory</h3>
+          <p class="service-subtitle">Not coaching. Partnership.</p>
+          <p class="service-desc">
+            Direct senior-level advisory for founders, executives, and
+            capital owners navigating structural transitions and
+            high-stakes decisions.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== OUR VIEW ====== -->
+<section class="view">
+  <div class="container">
+    <p class="section-label">Our View</p>
+    <h2>Digital companies are economic systems.</h2>
+    <div class="view-body">
+      <p>Most founders optimize growth.</p>
+      <p>
+        Few architect the financial and operational layers beneath it.
+        Paribali works on the invisible layers that determine whether
+        scale compounds &mdash; or collapses.
+      </p>
+      <p>Architecture determines durability.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ====== EXPERIENCE ====== -->
+<section class="experience" id="experience">
+  <div class="container">
+    <div class="experience-grid">
+      <div>
+        <p class="section-label">Experience</p>
+        <h2>Built inside complexity &mdash; not outside it.</h2>
+      </div>
+      <div class="experience-body">
+        <p>Paribali was shaped through direct leadership inside:</p>
+        <ul class="experience-list">
+          <li>High-scale digital platforms</li>
+          <li>Payments and financial infrastructure environments</li>
+          <li>Regulated operational ecosystems</li>
+          <li>Monetization-driven platform models</li>
+        </ul>
+        <p class="experience-closing">
+          This perspective was not developed in advisory rooms &mdash;<br>
+          but inside systems under pressure.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== WHO WE WORK WITH ====== -->
+<section class="who">
+  <div class="container">
+    <p class="section-label">Who We Work With</p>
+    <h2>Selective by design.</h2>
+    <p>Paribali partners with a limited number of companies at a time.</p>
+    <p style="margin-bottom: 1.5rem;">Typically:</p>
+    <ul class="who-list">
+      <li>Founder-led companies in structural transition</li>
+      <li>Fintech and infrastructure businesses facing capital or regulatory complexity</li>
+      <li>Platform companies scaling faster than governance</li>
+      <li>Capital owners restructuring operating businesses</li>
+    </ul>
+    <p class="who-closing">
+      If your company is scaling &mdash; but feels structurally unstable &mdash; we should talk.
+    </p>
+  </div>
+</section>
+
+<!-- ====== CTA ====== -->
+<section class="cta" id="contact">
+  <div class="container">
+    <div class="cta-inner">
+      <h2>Start with a structural diagnostic.</h2>
+      <p class="cta-body">
+        Not a sales call.<br>
+        A real conversation about your architecture.
+      </p>
+      <a href="mailto:contact@paribali.com.br" class="btn-primary">Request a Strategic Diagnostic</a>
+      <p class="cta-note">Confidential. Direct. No intermediaries.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ====== FOOTER ====== -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-left">
+      <p class="footer-logo">P A R I B A L I</p>
+      <p class="footer-desc">Strategic Architecture for Digital &amp; Financial Systems</p>
+    </div>
+    <div class="footer-right">
+      <p>&copy; 2026 Paribali</p>
+      <p>All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
